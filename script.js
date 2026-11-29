@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-form]").forEach(form => {
     form.addEventListener("submit", async event => {
       event.preventDefault();
-      const status = form.querySelector(".form-status, [aria-live=" + '"' + "polite" + '"' + "]");
+      const status = form.querySelector('.form-status, [aria-live="polite"]');
       const button = form.querySelector('button[type="submit"]');
       const original = button ? button.textContent : "";
       const formData = new FormData(form);
