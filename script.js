@@ -10,6 +10,21 @@ document.addEventListener("DOMContentLoaded", () => {
       menu.setAttribute("aria-expanded", String(open));
       menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
+    nav.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("mobile-open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.setAttribute("aria-label", "Open menu");
+      });
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && nav.classList.contains("mobile-open")) {
+        nav.classList.remove("mobile-open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.setAttribute("aria-label", "Open menu");
+        menu.focus();
+      }
+    });
   }
 
   const langToggle = document.getElementById("langToggle");
@@ -25,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-form]").forEach(form => {
     form.addEventListener("submit", async event => {
       event.preventDefault();
-      const status = form.querySelector(".form-status");
+      const status = form.querySelector('.form-status, [aria-live="polite"]');
       const button = form.querySelector('button[type="submit"]');
       const original = button ? button.textContent : "";
       const formData = new FormData(form);
